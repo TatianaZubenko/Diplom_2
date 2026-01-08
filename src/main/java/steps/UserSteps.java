@@ -20,6 +20,19 @@ public class UserSteps {
                 .then();
     }
 
+    //авторизация пользователя
+    public ValidatableResponse loginUser(User user) {
+
+        return given()
+                .baseUri("https://stellarburgers.education-services.ru")
+                .contentType(ContentType.JSON)
+                .body(user)
+                .when()
+                .post("/api/auth/login")
+                .then();
+
+    }
+
     //удаление пользователя
     public ValidatableResponse deleteUser(User user) {
         if (user.getAccessToken() != null){
