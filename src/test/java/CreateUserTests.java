@@ -20,7 +20,6 @@ public class CreateUserTests {
         user.setEmail(RandomStringUtils.randomAlphabetic(12) + "@mail.ru");
         user.setPassword(RandomStringUtils.randomAlphabetic(10));
         user.setName(RandomStringUtils.randomAlphabetic(8));
-
     }
 
     //создать уникального пользователя;
