@@ -1,3 +1,4 @@
+import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.ValidatableResponse;
 import models.Order;
 import models.User;
@@ -31,8 +32,8 @@ public class CreateOrderTests {
         order.setIngredients(List.of("61c0c5a71d1f82001bdaaa6d"));
     }
 
-    //Создание заказа с авторизацией и с ингредиентами
     @Test
+    @DisplayName("Создание заказа с авторизацией и с ингредиентами POST /api/orders")
     public void shouldCreateOrderWithAuthorization() {
         orderSteps.createOrder(user, order)
                 .statusCode(200)
@@ -40,15 +41,15 @@ public class CreateOrderTests {
 
     }
 
-    //Создание заказа без авторизации
     @Test
+    @DisplayName("Создание заказа без авторизации POST /api/orders")
     public void shouldNotCreateOrderWithoutAuthorization() {
         orderSteps.createOrderWithoutAuthorization(order)
                 .statusCode(200);
     }
 
-    //Создание заказа без ингредиентов
     @Test
+    @DisplayName("Создание заказа без ингредиентов POST /api/orders")
     public void shouldNotCreateOrderWithoutIngredients() {
         order.setIngredients(null);
         orderSteps.createOrder(user, order)
@@ -56,8 +57,8 @@ public class CreateOrderTests {
                 .body("message", is("Ingredient ids must be provided"));
     }
 
-    //Создание заказа с неверным хешем ингредиентов
     @Test
+    @DisplayName("Создание заказа с неверным хешем ингредиентов POST /api/orders")
     public void shouldNotCreateOrderWithAnotherHashIngredients() {
         order.setIngredients(List.of("61c0c5a71d1f82001bdaaa6d666"));
         orderSteps.createOrder(user, order)

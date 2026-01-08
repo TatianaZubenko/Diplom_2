@@ -1,5 +1,6 @@
 package steps;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import models.User;
@@ -14,7 +15,7 @@ public class UserSteps {
     public static final String LOGIN = "/api/auth/login";
     public static final String USER = "/api/auth/user";
 
-    //создание пользователя
+    @Step("Send POST request to /api/auth/register")
     public ValidatableResponse createUser(User user) {
         return given()
                 .baseUri(HOST)
@@ -25,9 +26,8 @@ public class UserSteps {
                 .then();
     }
 
-    //авторизация пользователя
+    @Step("Send POST request to /api/auth/login")
     public ValidatableResponse loginUser(User user) {
-
         return given()
                 .baseUri(HOST)
                 .contentType(ContentType.JSON)
@@ -38,7 +38,7 @@ public class UserSteps {
 
     }
 
-    //удаление пользователя
+    @Step("Delete user with POST request to /api/auth/user")
     public ValidatableResponse deleteUser(User user) {
         if (user.getAccessToken() != null){
             return given()

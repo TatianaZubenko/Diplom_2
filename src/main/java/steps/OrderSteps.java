@@ -1,5 +1,6 @@
 package steps;
 
+import io.qameta.allure.Step;
 import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import models.Order;
@@ -12,7 +13,7 @@ public class OrderSteps {
 
     public static final String ORDERS = "/api/orders";
 
-    //создание ордера с авторизацией
+    @Step("Creating an order with authorization POST request to /api/orders")
     public ValidatableResponse createOrder(User user, Order order) {
         return given()
                 .header("Authorization",user.getAccessToken())
@@ -24,7 +25,7 @@ public class OrderSteps {
                 .then();
     }
 
-    //создание ордера без авторизацией
+    @Step("Creating an order without authorization POST request to /api/orders")
     public ValidatableResponse createOrderWithoutAuthorization(Order order) {
         return given()
                 .baseUri(HOST)

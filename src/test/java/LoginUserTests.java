@@ -1,3 +1,4 @@
+import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.ValidatableResponse;
 import models.User;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -24,29 +25,26 @@ public class LoginUserTests {
         user.setAccessToken(registrationResponse.extract().body().path("accessToken"));
     }
 
-    //вход под существующим пользователем
     @Test
+    @DisplayName("Вход под существующим пользователем POST /api/auth/login")
     public void shouldLoginUserTest() {
-
         userSteps.loginUser(user)
                 .statusCode(200)
                 .body("success", is(true));
     }
 
-    //вход с неверным логином
     @Test
+    @DisplayName("Вход с неверным логином POST /api/auth/login")
     public void shouldNotLoginUserWithAnotherLoginTest() {
-
         user.setEmail(RandomStringUtils.randomAlphabetic(12) + "@mail.ru");
         userSteps.loginUser(user)
                 .statusCode(401)
                 .body("message", is("email or password are incorrect"));
     }
 
-    //вход с неверным паролем
     @Test
+    @DisplayName("Вход с неверным паролем POST /api/auth/login")
     public void shouldNotLoginUserWithAnotherPasswordTest() {
-
         user.setPassword(RandomStringUtils.randomAlphabetic(10));
         userSteps.loginUser(user)
                 .statusCode(401)

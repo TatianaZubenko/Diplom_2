@@ -1,3 +1,4 @@
+import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.ValidatableResponse;
 import models.User;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -22,8 +23,8 @@ public class CreateUserTests {
         user.setName(RandomStringUtils.randomAlphabetic(8));
     }
 
-    //создать уникального пользователя;
     @Test
+    @DisplayName("Создание уникального пользователя POST /api/auth/register")
     public  void shouldCreateNewUser() {
         registrationResponse = userSteps.createUser(user);
         user.setAccessToken(registrationResponse.extract().body().path("accessToken"));
@@ -31,19 +32,18 @@ public class CreateUserTests {
                 .body("success", is(true));
     }
 
-    //создать пользователя, который уже зарегистрирован;
     @Test
+    @DisplayName("Создание пользователя, который уже зарегистрирован POST /api/auth/register")
     public void shouldNotCreateCloneUser(){
         registrationResponse = userSteps.createUser(user);
         user.setAccessToken(registrationResponse.extract().body().path("accessToken"));
         userSteps.createUser(user)
                 .statusCode(403)
                 .body("success", is(false));
-
     }
 
-    //создать пользователя без email
     @Test
+    @DisplayName("Создание пользователя без email POST /api/auth/register")
     public void shouldNotCreateUserWithoutEmail() {
         user.setEmail("");
         userSteps.createUser(user)
@@ -51,8 +51,8 @@ public class CreateUserTests {
                 .body("success", is(false));
     }
 
-    //создать пользователя без password
     @Test
+    @DisplayName("Создание пользователя без password POST /api/auth/register")
     public void shouldNotCreateUserWithoutPassword() {
         user.setPassword("");
         userSteps.createUser(user)
@@ -60,8 +60,8 @@ public class CreateUserTests {
                 .body("success", is(false));
     }
 
-    //создать пользователя без name
     @Test
+    @DisplayName("Создание пользователя без name POST /api/auth/register")
     public void shouldNotCreateUserWithoutName() {
         user.setName("");
         userSteps.createUser(user)
