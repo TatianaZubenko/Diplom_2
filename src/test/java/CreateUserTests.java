@@ -39,7 +39,8 @@ public class CreateUserTests {
         user.setAccessToken(registrationResponse.extract().body().path("accessToken"));
         userSteps.createUser(user)
                 .statusCode(403)
-                .body("success", is(false));
+                .body("success", is(false))
+                .body("message", is("User already exists"));
     }
 
     @Test
@@ -48,7 +49,8 @@ public class CreateUserTests {
         user.setEmail("");
         userSteps.createUser(user)
                 .statusCode(403)
-                .body("success", is(false));
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
     }
 
     @Test
@@ -57,7 +59,8 @@ public class CreateUserTests {
         user.setPassword("");
         userSteps.createUser(user)
                 .statusCode(403)
-                .body("success", is(false));
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
     }
 
     @Test
@@ -66,7 +69,8 @@ public class CreateUserTests {
         user.setName("");
         userSteps.createUser(user)
                 .statusCode(403)
-                .body("success", is(false));
+                .body("success", is(false))
+                .body("message", is("Email, password and name are required fields"));
     }
 
     @After
